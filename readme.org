@@ -3,3 +3,24 @@
 This repository uses ox-hugo to generate my personal website, including blog posts.
 
 This repository also keeps my Resume/CV updated.
+
+* Aporetic web font
+
+Navigation and code use a regular Aporetic Sans Mono WOFF2 subset. It covers
+ASCII, common Latin accents, Greek, and selected math and terminal symbols.
+Other glyphs fall back to the system monospace font. The [[file:themes/quasimorphic/static/fonts/aporetic-OFL.md][font license]] is bundled
+with the asset. Hugo serves the checked-in subset without extra build tools.
+
+To regenerate it from the repository root, extract the original font from the
+commit that added it and run FontTools:
+
+#+begin_src sh
+font_dir=themes/quasimorphic/static/fonts
+original=$(mktemp)
+git show "663fd2b369400fb946b35ad63a3200d38548dcb8:$font_dir/aporetic-sans-mono-normalregularupright.woff2" > "$original"
+characters='U+0020-007E,U+00A0-00FF,U+0152-0153,U+0300-0308,U+0391-03A9,U+03B1-03C9,U+2010-2015,U+2018-201F,U+2022,U+2026,U+2190-2199,U+2212,U+221E,U+2248,U+2260,U+2264-2265,U+2500,U+2502,U+250C,U+2510,U+2514,U+2518,U+251C,U+2524,U+252C,U+2534,U+253C'
+uvx --from 'fonttools[woff]==4.69.1' --with 'brotli==1.2.1' fonttools subset \
+    "$original" --flavor=woff2 --unicodes="$characters" --name-IDs='*' \
+    --output-file="$font_dir/aporetic-sans-mono-web.woff2"
+rm "$original"
+#+end_src

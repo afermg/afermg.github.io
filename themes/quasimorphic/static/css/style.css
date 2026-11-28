@@ -179,10 +179,10 @@ dt code {
 
 @font-face {
     font-family: "Aporetic Sans Mono";
-    font-optical-sizing: auto;
-    font-weight: 100 900; /* variable range */
+    font-weight: 400;
     font-style: normal;
-    src: local('Aporetic Sans Mono'), url('/fonts/aporetic-sans-mono-normalregularupright.woff2') format('woff2');
+    font-display: swap;
+    src: local('Aporetic Sans Mono'), url('/fonts/aporetic-sans-mono-web.woff2') format('woff2');
 }
 
 .post-row {
