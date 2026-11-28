@@ -78,6 +78,43 @@ a {
     margin-bottom: 2rem;
 }
 
+.table-caption {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 0.9rem;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+.table-scroll table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.table-scroll :is(th, td) {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--modus-themes-color-basebgalt);
+    text-align: right;
+}
+
+.table-scroll :is(th, td):first-child {
+    text-align: left;
+}
+
+.table-scroll th {
+    background-color: var(--modus-themes-color-basebgalt);
+    color: var(--modus-themes-color-cold);
+    vertical-align: bottom;
+}
+
+.table-scroll td:not(:first-child) {
+    white-space: nowrap;
+}
+
 .highlight code {
     font-family: 'Aporetic Sans Mono', monospace;
     font-size: 0.9rem;
