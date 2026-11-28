@@ -23,7 +23,7 @@
         {{ if not (eq $.Kind "term") }}
         <!-- The "first line" summary -->
         <p class="post-summary">
-          {{ .Plain | truncate 150 }}
+          {{ .Plain | htmlUnescape | truncate 150 }}
         </p>
           {{ end }}
     {{ end }}

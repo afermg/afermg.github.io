@@ -7,9 +7,8 @@
       <span class="date">{{ .Date.Format "2006-01-02" }}</span>
       <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
     </h4>
-  <!-- plainify removes HTML tags; truncate keeps it to one clean line -->
   <p class="post-summary">
-    {{ .Plain | truncate 150 }}
+    {{ .Plain | htmlUnescape | truncate 150 }}
   </p>
 
   {{ end }}

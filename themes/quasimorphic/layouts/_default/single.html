@@ -1,6 +1,11 @@
 {{ partial "header.html" . }}
 
 <h1>{{ .Title }}</h1>
+{{ if eq .Section "archive" }}
+  {{ with .ReadingTime }}
+    <p><small><time datetime="PT{{ . }}M">{{ . }} min read</time></small></p>
+  {{ end }}
+{{ end }}
 {{ .Content }}
 
   <!-- Tags -->
