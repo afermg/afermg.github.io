@@ -84,7 +84,7 @@ For comparison, I include MorphEM and `cp_measure`, which computes CellProfiler-
 
 Times are in ms/site. For compression features, CPU uses the JPEG-XL encoder on one core; CPU Numba and GPU estimate bpp on one core and one H100, respectively. "seg" adds Cellpose-SAM segmentation (about 127 s/site on 16 CPU threads or 2.1 s/site on one H100).
 
-Each row uses its best normalisation and TVN settings, except the 72-feature row, which reuses the 70-feature settings. For details on the profile-processing pipeline, see [Section S1.6.5 of the JUMP-lite paper](https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5).
+See [here](https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5) for details on how profiles are processed.
 
 The compression-plus-intensity profile beats cell count on both tasks without segmentation. With the same normalisation and TVN settings, adding cell count raises activity nAP from 0.327 to 0.335; consistency stays at 0.022 to three decimal places.
 
