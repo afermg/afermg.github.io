@@ -197,7 +197,7 @@ Since bpp is quick to calculate on a CPU, can we get more out of it than one num
 - *Cross-channel residual bpp (20):* At half resolution, predict one channel from another with a linear fit and encode what's left over. Each ordered pair gives one feature.
 - *Tile bpp statistics (25):* At full resolution, compute bpp for non-overlapping 128×128 tiles. For each channel, take the mean, standard deviation and 10th, 50th and 90th percentiles across tiles.
 
-For comparison, I include MorphEM and =cp_measure=, which computes CellProfiler-style features. MorphEM was the best-performing learned model in [[https://arxiv.org/html/2608.07632v3#S3.SS4][JUMP-lite]], and it ranked alongside the paper's CellProfiler reference at the top of the comparison on uncompressed images.
+For comparison, I include MorphEM and =cp_measure=, which computes CellProfiler-style features. MorphEM was the best-performing learned model in [[https://arxiv.org/html/2608.07632v3#S3.SS4][JUMP-lite]], and it ranked alongside the CellProfiler reference at the top of the comparison on uncompressed images.
 
 #+caption: JUMP-lite retrieval and runtime. Times are in ms/site. For compression features, CPU uses the JPEG-XL encoder on one core; CPU Numba and GPU estimate bpp on one core and one H100, respectively. "seg" is Cellpose-SAM segmentation (about 127 s/site on 16 CPU threads, 2.1 s/site on one H100 GPU).
 
