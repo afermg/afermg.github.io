@@ -1,6 +1,6 @@
 +++
 title = "A Compression Baseline for Image-Based Profiling"
-author = ["Alan"]
+author = ["Alán F. Muñoz"]
 date = 2026-11-28T16:11:00-05:00
 tags = ["compression", "baselines", "cellpainting", "jump"]
 categories = ["post"]
@@ -31,8 +31,6 @@ The cell-rich examples are harder to compress than the background example. But n
 | cell count | 0.65                  | -0.29        | 0.59                  |
 | intensity  | 0.99                  | 0.89         | 0.98                  |
 
-I sum bpp across the five channels and average their log-transformed mean intensities.
-
 Cell count correlates positively with bpp on a typical plate, but the sign flips when I pool wells without standardising (reminds me of [Simpson's paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox)). It turns positive again when I z-score the extracted well-level features (bpp, cell count and intensity) against DMSO control wells on each plate before pooling. The z-score is applied to the features. Intensity tracks bpp more closely in all three comparisons, which makes it an important baseline in its own right.
 
 I use our [mAP framework](https://www.nature.com/articles/s41467-025-60306-2) to measure phenotypic activity (PA) and phenotypic consistency (PC). Activity asks whether a profile retrieves replicates of the same perturbation over negative controls. Consistency asks whether different perturbations with the same annotated target retrieve one another. I report mean normalised average precision (nAP) for both tasks; higher is better.
@@ -43,7 +41,7 @@ First, let's quantify how much signal we capture from each of the baselines, as 
 
 <div class="table-caption">
   <span class="table-number">Table 2:</span>
-  JUMP-lite retrieval: simple baselines.
+  JUMP-lite retrieval: simple baselines. Intensity and bpp use one feature per channel. Counts come from Cellpose-SAM segmentation. random =  random vectors.
 </div>
 
 | Baseline (#features)                 | Activity | Consistency |
@@ -55,9 +53,7 @@ First, let's quantify how much signal we capture from each of the baselines, as 
 | bits/px − cell count (5)             | 0.248    | 0.008       |
 | bits/px − cell count − intensity (5) | 0.104    | 0.005       |
 
-I report the best normalisation for each baseline. Intensity and bpp use one feature per channel; Cellpose-SAM supplies the nuclei and cell counts.
-
-The random baseline here uses random vectors. Mean intensity and bpp both beat cell count on activity, but all three score similarly on consistency. Beating cell count alone doesn't rule out a model relying on simple cues like brightness or compressibility.
+Mean intensity and bpp both beat cell count on activity, but all three score similarly on consistency. Even if a model beats cell count, it could still be relying on brightness or compressibility.
 
 Since bpp is quick to calculate on a CPU, can we get more out of it than one number per channel? I combined three sets of features:
 
@@ -65,12 +61,7 @@ Since bpp is quick to calculate on a CPU, can we get more out of it than one num
 -   **Cross-channel residual bpp (20):** At half resolution, predict one channel from another with a linear fit and encode what's left over. Each ordered pair gives one feature.
 -   **Tile bpp statistics (25):** At full resolution, compute bpp for non-overlapping 128×128 tiles. For each channel, take the mean, standard deviation and 10th, 50th and 90th percentiles across tiles.
 
-For comparison, I include MorphEM and `cp_measure`, which computes CellProfiler-style features. MorphEM was the best-performing learned model in [JUMP-lite](https://arxiv.org/html/2608.07632v3#S3.SS4), and it ranked alongside the paper's CellProfiler reference at the top of the comparison on uncompressed images.
-
-<div class="table-caption">
-  <span class="table-number">Table 3:</span>
-  JUMP-lite retrieval and runtime.
-</div>
+For comparison, I include MorphEM and `cp_measure`, which computes CellProfiler-style features. MorphEM was the best-performing learned model in [JUMP-lite](https://arxiv.org/html/2608.07632v3#S3.SS4), and it ranked alongside the CellProfiler reference at the top of the comparison on uncompressed images.
 
 | Profile (#features)                                  | Activity | Consistency | CPU          | CPU Numba   | GPU       |
 |------------------------------------------------------|----------|-------------|--------------|-------------|-----------|
@@ -82,11 +73,7 @@ For comparison, I include MorphEM and `cp_measure`, which computes CellProfiler-
 | [`cp_measure`](https://github.com/afermg/cp_measure) | 0.570    | 0.049       | 20,500 + seg | 2,200 + seg | -         |
 | [MorphEM](https://huggingface.co/CaicedoLab/MorphEm) | 0.547    | 0.053       | -            | -           | 25        |
 
-Times are in ms/site. For compression features, CPU uses the JPEG-XL encoder on one core; CPU Numba and GPU estimate bpp on one core and one H100, respectively. "seg" adds Cellpose-SAM segmentation (about 127 s/site on 16 CPU threads or 2.1 s/site on one H100).
-
-See [here](https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5) for details on how profiles are processed.
-
-The compression-plus-intensity profile beats cell count on both tasks without segmentation. With the same normalisation and TVN settings, adding cell count raises activity nAP from 0.327 to 0.335; consistency stays at 0.022 to three decimal places.
+The compression-plus-intensity profile beats cell count on both tasks without segmentation. With the same normalisation and TVN settings, adding cell count raises activity nAP from 0.327 to 0.335; consistency stays at 0.022 to three decimal places. See [here](https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5) for details on how profiles are processed.
 
 I used JPEG-XL, but a different codec might pick up different image features. I found this [example](https://fsja.univagora.ro/jour/index.php/ijccc/article/view/7478) of researchers using multiscale compression alongside a learned representation. The question I'd like to test next: Does compressibility still add signal when we use single cells?
 
