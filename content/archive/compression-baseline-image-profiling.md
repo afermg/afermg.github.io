@@ -73,7 +73,7 @@ For comparison, I include MorphEM and `cp_measure`, which computes CellProfiler-
 | [`cp_measure`](https://github.com/afermg/cp_measure) | 0.570    | 0.049       | 20,500 + seg | 2,200 + seg | -         |
 | [MorphEM](https://huggingface.co/CaicedoLab/MorphEm) | 0.547    | 0.053       | -            | -           | 25        |
 
-The compression-plus-intensity profile beats cell count on both tasks without segmentation. With the same normalisation and TVN settings, adding cell count raises activity nAP from 0.327 to 0.335; consistency stays at 0.022 to three decimal places. See [here](https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5) for details on how profiles are processed.
+The compression-plus-intensity profile beats cell count on both tasks without segmentation. Adding cell count increases PA a little bit, but consistency stays at 0.022. In my opinion, this gives the compression profile + intensity the best bang-for-buck for a baseline. [Gere](https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5) are details on how we process profiles.
 
 I used JPEG-XL, but a different codec might pick up different image features. I found this [example](https://fsja.univagora.ro/jour/index.php/ijccc/article/view/7478) of researchers using multiscale compression alongside a learned representation. The question I'd like to test next: Does compressibility still add signal when we use single cells?
 
