@@ -33,7 +33,7 @@ The cell-rich examples are harder to compress than the background example. But n
 
 Cell count correlates positively with bpp on a typical plate, but the sign flips when I pool wells without standardising (reminds me of [Simpson's paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox)). It turns positive again when I z-score the extracted well-level features (bpp, cell count and intensity) against DMSO control wells on each plate before pooling. The z-score is applied to the features. Intensity tracks bpp more closely in all three comparisons, which makes it an important baseline in its own right.
 
-I use our [mAP framework](https://www.nature.com/articles/s41467-025-60306-2) to measure phenotypic activity (PA) and phenotypic consistency (PC). Activity asks whether a profile retrieves replicates of the same perturbation over negative controls. Consistency asks whether different perturbations with the same annotated target retrieve one another. I report mean normalised average precision (nAP) for both tasks; higher is better.
+I use our [mAP framework](https://www.nature.com/articles/s41467-025-60306-2) to measure phenotypic activity (PA) and phenotypic consistency (PC). Activity asks whether a profile retrieves replicates of the same perturbation over negative controls. Consistency asks whether different perturbations with the same annotated target retrieve one another.
 
 Borrowing from _Anna Karenina_: do families made unhappy in the same way resemble one another more than they resemble happy families? That's activity. Consistency takes the analogy a step further: if two families are unhappy for the same reason, do they resemble one another even if they got there in different ways?
 
@@ -41,7 +41,7 @@ First, let's quantify how much signal we capture from each of the baselines, as 
 
 <div class="table-caption">
   <span class="table-number">Table 2:</span>
-  JUMP-lite retrieval: simple baselines. Intensity and bpp use one feature per channel. Counts come from Cellpose-SAM segmentation. random =  random vectors.
+  JUMP-lite retrieval: simple baselines. Intensity and bpp use one feature per channel. Counts come from Cellpose-SAM segmentation. random =  random vectors. I report mean normalised average precision (nAP) for both tasks; higher is better.
 </div>
 
 | Baseline (#features)                 | Activity | Consistency |
