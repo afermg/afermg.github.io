@@ -212,7 +212,7 @@ For comparison, I include MorphEM and =cp_measure=, which computes CellProfiler-
 | [[https://github.com/afermg/cp_measure][=cp_measure=]] |    0.570 |       0.049 | 20,500 + seg | 2,200 + seg |         - |
 | [[https://huggingface.co/CaicedoLab/MorphEm][MorphEM]] |    0.547 |       0.053 | -            | -           |        25 |
 
-The compression-plus-intensity profile beats cell count on both tasks without segmentation. Adding cell count increases PA a little bit, but consistency stays at 0.022. In my opinion, this gives the compression profile + intensity the best bang-for-buck for a baseline. [[https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5][Gere]] are details on how we process profiles.
+The compression-plus-intensity profile beats cell count on both tasks without segmentation. Adding cell count increases PA a little bit, but consistency stays at 0.022. In my opinion, this gives the compression profile + intensity the best bang-for-buck for a baseline. [[https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5][Here]] are details on how we process profiles.
 
 # *** Potentially interesting exploration
 
