@@ -167,8 +167,6 @@ The cell-rich examples are harder to compress than the background example. But n
 | cell count |                  0.65 |        -0.29 |                 0.59 |
 | intensity  |                  0.99 |         0.89 |                 0.98 |
 
-I sum bpp across the five channels and average their log-transformed mean intensities.
-
 Cell count correlates positively with bpp on a typical plate, but the sign flips when I pool wells without standardising (reminds me of [[https://en.wikipedia.org/wiki/Simpson%27s_paradox][Simpson's paradox]]). It turns positive again when I z-score the extracted well-level features (bpp, cell count and intensity) against DMSO control wells on each plate before pooling. The z-score is applied to the features. Intensity tracks bpp more closely in all three comparisons, which makes it an important baseline in its own right.
 
 # How do we measure biological signal?
@@ -180,7 +178,7 @@ Borrowing from /Anna Karenina/: do families made unhappy in the same way resembl
 
 First, let's quantify how much signal we capture from each of the baselines, as well as what happens if we correct for cell count, or cell count and intensity:
 
-#+caption: JUMP-lite retrieval: simple baselines.
+#+caption: JUMP-lite retrieval: simple baselines. Intensity and bpp use one feature per channel. Counts come from Cellpose-SAM segmentation. random =  random vectors.
 | Baseline (#features)                 | Activity | Consistency |
 |--------------------------------------+----------+-------------|
 | random                               |   -0.056 |      -0.001 |
@@ -190,9 +188,7 @@ First, let's quantify how much signal we capture from each of the baselines, as 
 | bits/px − cell count (5)             |    0.248 |       0.008 |
 | bits/px − cell count − intensity (5) |    0.104 |       0.005 |
 
-I report the best normalisation for each baseline. Intensity and bpp use one feature per channel; Cellpose-SAM supplies the nuclei and cell counts.
-
-The random baseline here uses random vectors. Mean intensity and bpp both beat cell count on activity, but all three score similarly on consistency. Beating cell count alone doesn't rule out a model relying on simple cues like brightness or compressibility.
+Mean intensity and bpp both beat cell count on activity, but all three score similarly on consistency. Even if a model beats cell count, it could still be relying on brightness or compressibility.
 
 # *** Baseline 2: a compression profile (embedding)
 Since bpp is quick to calculate on a CPU, can we get more out of it than one number per channel? I combined three sets of features:
