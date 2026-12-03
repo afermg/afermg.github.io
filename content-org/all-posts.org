@@ -199,7 +199,8 @@ Since bpp is quick to calculate on a CPU, can we get more out of it than one num
 
 For comparison, I include MorphEM and =cp_measure=, which computes CellProfiler-style features. MorphEM was the best-performing learned model in [[https://arxiv.org/html/2608.07632v3#S3.SS4][JUMP-lite]], and it ranked alongside the paper's CellProfiler reference at the top of the comparison on uncompressed images.
 
-#+caption: JUMP-lite retrieval and runtime.
+#+caption: JUMP-lite retrieval and runtime. Times are in ms/site. For compression features, CPU uses the JPEG-XL encoder on one core; CPU Numba and GPU estimate bpp on one core and one H100, respectively. "seg" is Cellpose-SAM segmentation (about 127 s/site on 16 CPU threads, 2.1 s/site on one H100 GPU).
+
 | Profile (#features)                   | Activity | Consistency | CPU          | CPU Numba   | GPU       |
 |---------------------------------------+----------+-------------+--------------+-------------+-----------|
 | cell count (2)                        |    0.220 |       0.011 | seg          | -           |       seg |
@@ -211,11 +212,7 @@ For comparison, I include MorphEM and =cp_measure=, which computes CellProfiler-
 | [[https://github.com/afermg/cp_measure][=cp_measure=]] |    0.570 |       0.049 | 20,500 + seg | 2,200 + seg |         - |
 | [[https://huggingface.co/CaicedoLab/MorphEm][MorphEM]] |    0.547 |       0.053 | -            | -           |        25 |
 
-Times are in ms/site. For compression features, CPU uses the JPEG-XL encoder on one core; CPU Numba and GPU estimate bpp on one core and one H100, respectively. "seg" adds Cellpose-SAM segmentation (about 127 s/site on 16 CPU threads or 2.1 s/site on one H100).
-
-See [[https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5][here]] for details on how profiles are processed.
-
-The compression-plus-intensity profile beats cell count on both tasks without segmentation. With the same normalisation and TVN settings, adding cell count raises activity nAP from 0.327 to 0.335; consistency stays at 0.022 to three decimal places.
+The compression-plus-intensity profile beats cell count on both tasks without segmentation. With the same normalisation and TVN settings, adding cell count raises activity nAP from 0.327 to 0.335; consistency stays at 0.022 to three decimal places. See [[https://arxiv.org/html/2608.07632v3#A1.SS6.SSS5][here]] for details on how profiles are processed.
 
 # *** Potentially interesting exploration
 
